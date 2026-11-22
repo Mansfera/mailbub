@@ -36,7 +36,7 @@ export MAILBUB_KEYSTORE_PASSWORD
 bun tauri android build --apk --target aarch64
 
 mkdir -p "$OUT"
-cp src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk "$APK"
+mv src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk "$APK"
 BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 "$BUILD_TOOLS/apksigner" verify "$APK"
 echo "android: $APK ($(du -h "$APK" | cut -f1))"

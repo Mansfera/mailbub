@@ -29,7 +29,7 @@ else
 fi
 
 mkdir -p "$OUT"
-cp "src-tauri/target/release/bundle/dmg/$DMG_NAME" "$OUT/$DMG_NAME"
+mv "src-tauri/target/release/bundle/dmg/$DMG_NAME" "$OUT/$DMG_NAME"
 SHA=$(shasum -a 256 "$OUT/$DMG_NAME" | cut -d' ' -f1)
 sed -e "s|@VERSION@|$VERSION|g" -e "s|@SHA256@|$SHA|g" -e "s|@RELEASE_REPO@|$RELEASE_REPO|g" \
   packaging/homebrew/mailbub.rb.in > "$OUT/mailbub.rb"
